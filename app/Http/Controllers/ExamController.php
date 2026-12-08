@@ -8,6 +8,7 @@ use App\Models\SchoolClass;
 use App\Models\Student;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ExamController extends Controller
@@ -85,6 +86,12 @@ class ExamController extends Controller
             'type' => 'required|in:midterm,final,quiz,assignment',
             'description' => 'nullable|string',
         ]);
+
+        if ($exam->papers()->exists() && round((float) $data['total_marks'], 2) !== round((float) $exam->total_marks, 2)) {
+            throw ValidationException::withMessages([
+                'total_marks' => 'The total marks cannot be changed while this exam has a question paper.',
+            ]);
+        }
 
         $exam->update($data);
 

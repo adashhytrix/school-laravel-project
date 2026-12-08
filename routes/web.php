@@ -3,6 +3,7 @@
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExamController;
+use App\Http\Controllers\ExamPaperController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StudentController;
@@ -25,6 +26,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('exams', ExamController::class);
     Route::get('exams/{exam}/results', [ExamController::class, 'results'])->name('exams.results');
     Route::post('exams/{exam}/results', [ExamController::class, 'storeResults'])->name('exams.results.store');
+    Route::get('papers/{paper}/print', [ExamPaperController::class, 'print'])->name('papers.print');
+    Route::resource('papers', ExamPaperController::class);
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

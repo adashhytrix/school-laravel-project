@@ -3,6 +3,7 @@
     <x-slot name="heading">{{ $exam->name }}</x-slot>
     <x-slot name="subtitle">{{ $exam->subject }} · {{ $exam->schoolClass?->display_name }}</x-slot>
     <x-slot name="actions">
+        <a href="{{ route('papers.create', ['exam_id' => $exam->id]) }}" class="btn-secondary">Create paper</a>
         <a href="{{ route('exams.results', $exam) }}" class="btn-primary">Enter results</a>
         <a href="{{ route('exams.edit', $exam) }}" class="btn-secondary">Edit</a>
     </x-slot>

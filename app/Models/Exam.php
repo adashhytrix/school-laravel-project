@@ -39,4 +39,9 @@ class Exam extends Model
     {
         return $this->hasMany(ExamResult::class);
     }
+
+    public function papers(): HasMany
+    {
+        return $this->hasMany(ExamPaper::class);
+    }
 }
